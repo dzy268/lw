@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>借阅趋势分析 - 图书借阅管理系统</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+        h1 { text-align: center; color: #333; }
+        #chart { width: 100%; height: 500px; }
+        .back-link { display: block; margin-top: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 月度借阅趋势</h1>
+        <div id="chart"></div>
+        <a href="/books/" class="back-link">返回图书列表</a>
+    </div>
+    <script>
+        fetch('/analysis/trend/')
+            .then(response => response.json())
+            .then(data => {
+                if (data.code === 200) {
+                    renderChart(data.months, data.counts);
+                }
+            })
+            .catch(error => console.error('请求失败:', error));
+
+        function renderChart(months, counts) {
+            var chart = echarts.init(document.getElementById('chart'));
+            var option = {
+                tooltip: { trigger: 'axis' },
+                xAxis: {
+                    type: 'category',
+                    data: months,
+                    axisLabel: { rotate: 30 }
+                },
+                yAxis: { type: 'value', name: '借阅量' },
+                series: [{
+                    name: '借阅量',
+                    type: 'line',
+                    data: counts,
+                    smooth: true,
+                    lineStyle: { color: '#2196F3', width: 3 },
+                    areaStyle: { color: 'rgba(33,150,243,0.1)' }
+                }]
+            };
+            chart.setOption(option);
+        }
+    </script>
+</body>
+</html>

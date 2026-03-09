@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>登录 - 图书借阅管理系统</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-box { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 300px; }
+        h2 { text-align: center; color: #333; }
+        .form-item { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #555; }
+        input { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #45a049; }
+        .error { color: red; font-size: 14px; margin-top: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>图书借阅管理系统</h2>
+        <form id="loginForm">
+            <div class="form-item">
+                <label>用户名：</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-item">
+                <label>密码：</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="button" onclick="doLogin()">登录</button>
+            <div id="errorMsg" class="error"></div>
+        </form>
+    </div>
+    <script>
+        function doLogin() {
+            let formData = new FormData(document.getElementById('loginForm'));
+            fetch('/login/', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.code === 200) {
+                    alert('登录成功！角色：' + data.role);
+                    window.location.href = '/books/';
+                } else {
+                    document.getElementById('errorMsg').innerText = data.msg;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('errorMsg').innerText = '网络错误，请稍后重试';
+            });
+        }
+    </script>
+</body>
+</html>

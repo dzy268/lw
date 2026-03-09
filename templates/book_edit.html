@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑图书 - 图书借阅管理系统</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+        h1 { text-align: center; color: #333; }
+        .form-item { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #555; }
+        input, select, textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #45a049; }
+        .error { color: red; font-size: 14px; margin-top: 10px; text-align: center; }
+        .back-link { display: block; margin-top: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>编辑图书</h1>
+        <form id="editForm">
+            <input type="hidden" name="id" value="{{ book.id }}">
+            <div class="form-item">
+                <label>图书编号 <span style="color:red;">*</span></label>
+                <input type="text" name="book_id" value="{{ book.book_id }}" required>
+            </div>
+            <div class="form-item">
+                <label>书名 <span style="color:red;">*</span></label>
+                <input type="text" name="name" value="{{ book.name }}" required>
+            </div>
+            <div class="form-item">
+                <label>作者 <span style="color:red;">*</span></label>
+                <input type="text" name="author" value="{{ book.author }}" required>
+            </div>
+            <div class="form-item">
+                <label>分类 <span style="color:red;">*</span></label>
+                <input type="text" name="category" value="{{ book.category }}" required>
+            </div>
+            <div class="form-item">
+                <label>出版社</label>
+                <input type="text" name="publisher" value="{{ book.publisher|default:'' }}">
+            </div>
+            <div class="form-item">
+                <label>库存数量</label>
+                <input type="number" name="stock" value="{{ book.stock }}" min="0">
+            </div>
+            <button type="button" onclick="submitForm()">保存修改</button>
+            <div id="errorMsg" class="error"></div>
+        </form>
+        <a href="/books/" class="back-link">返回图书列表</a>
+    </div>
+    <script>
+        function submitForm() {
+            let form = document.getElementById('editForm');
+            let formData = new FormData(form);
+            fetch('/books/edit/submit/', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.code === 200) {
+                    alert('修改成功！');
+                    window.location.href = '/books/';
+                } else {
+                    document.getElementById('errorMsg').innerText = data.msg;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>

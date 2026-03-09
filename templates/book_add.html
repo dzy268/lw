@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>添加图书 - 图书借阅管理系统</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+        h1 { text-align: center; color: #333; }
+        .form-item { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #555; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #45a049; }
+        .error { color: red; font-size: 14px; margin-top: 5px; }
+        .back-link { display: block; margin-top: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>添加图书</h1>
+        <form id="addForm">
+            <div class="form-item">
+                <label>图书编号 <span style="color:red;">*</span></label>
+                <input type="text" name="book_id" required>
+            </div>
+            <div class="form-item">
+                <label>书名 <span style="color:red;">*</span></label>
+                <input type="text" name="name" required>
+            </div>
+            <div class="form-item">
+                <label>作者 <span style="color:red;">*</span></label>
+                <input type="text" name="author" required>
+            </div>
+            <div class="form-item">
+                <label>分类 <span style="color:red;">*</span></label>
+                <input type="text" name="category" required>
+            </div>
+            <div class="form-item">
+                <label>出版社</label>
+                <input type="text" name="publisher">
+            </div>
+            <div class="form-item">
+                <label>库存数量</label>
+                <input type="number" name="stock" value="1" min="1">
+            </div>
+            <div class="form-item">
+                <button type="button" onclick="submitForm()">提交</button>
+            </div>
+            <div id="errorMsg" class="error"></div>
+        </form>
+        <a href="/books/" class="back-link">返回图书列表</a>
+    </div>
+    <script>
+        function submitForm() {
+            let form = document.getElementById('addForm');
+            let formData = new FormData(form);
+            fetch('/books/add/submit/', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.code === 200) {
+                    alert('添加成功！');
+                    window.location.href = '/books/';  // 跳转回列表页
+                } else {
+                    document.getElementById('errorMsg').innerText = data.msg;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>

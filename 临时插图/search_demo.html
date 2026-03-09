@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>图书查询 - 按作者搜索示意图</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; background: #f4f6f9; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; }
+        h1 { color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 10px; }
+        .search-box { margin: 20px 0; text-align: center; }
+        .search-box input { padding: 10px; width: 300px; border: 1px solid #ccc; border-radius: 4px 0 0 4px; font-size: 14px; }
+        .search-box button { padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 0 4px 4px 0; cursor: default; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #4CAF50; color: white; padding: 12px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f9f9f9; }
+        .actions a { color: #007bff; text-decoration: none; margin-right: 10px; }
+        .actions a:hover { text-decoration: underline; }
+        .note { margin-top: 20px; color: #777; font-style: italic; text-align: center; }
+        .author-highlight { background-color: #e8f5e8; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📖 图书查询</h1>
+        <div class="search-box">
+            <input type="text" placeholder="输入作者名" value="刘慈欣">
+            <button>搜索</button>
+        </div>
+        <p style="text-align: center; color: #555;">搜索作者 <span class="author-highlight">“刘慈欣”</span>，共找到 6 本著作</p>
+        <table>
+            <tr><th>编号</th><th>书名</th><th>作者</th><th>分类</th><th>库存</th><th>操作</th></tr>
+            <tr><td>B003</td><td>三体：黑暗森林</td><td>刘慈欣</td><td>科幻</td><td>10</td><td class="actions"><a href="#">详情</a><a href="#">编辑</a><a href="#">删除</a><a href="#">借阅</a></td></tr>
+            <tr><td>B004</td><td>三体：死神永生</td><td>刘慈欣</td><td>科幻</td><td>8</td><td class="actions"><a href="#">详情</a><a href="#">编辑</a><a href="#">删除</a><a href="#">借阅</a></td></tr>
+            <tr><td>B013</td><td>三体：球状闪电</td><td>刘慈欣</td><td>科幻</td><td>5</td><td class="actions"><a href="#">详情</a><a href="#">编辑</a><a href="#">删除</a><a href="#">借阅</a></td></tr>
+            <tr><td>B014</td><td>流浪地球</td><td>刘慈欣</td><td>科幻</td><td>7</td><td class="actions"><a href="#">详情</a><a href="#">编辑</a><a href="#">删除</a><a href="#">借阅</a></td></tr>
+            <tr><td>B015</td><td>超新星纪元</td><td>刘慈欣</td><td>科幻</td><td>4</td><td class="actions"><a href="#">详情</a><a href="#">编辑</a><a href="#">删除</a><a href="#">借阅</a></td></tr>
+            <tr><td>B016</td><td>乡村教师</td><td>刘慈欣</td><td>科幻</td><td>3</td><td class="actions"><a href="#">详情</a><a href="#">编辑</a><a href="#">删除</a><a href="#">借阅</a></td></tr>
+        </table>
+
+    </div>
+</body>
+</html>

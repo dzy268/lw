@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>借阅记录 - 图书借阅管理系统</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 8px; }
+        h1 { text-align: center; color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background: #f2f2f2; }
+        .return-btn { background: #ffc107; color: black; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; }
+        .return-btn:hover { background: #e0a800; }
+        .back-link { display: block; margin-top: 20px; text-align: center; }
+        .loading { text-align: center; color: #999; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 当前借阅记录（未归还）</h1>
+        <div id="recordsTable">
+            <p class="loading">加载中...</p>
+        </div>
+        <a href="/books/" class="back-link">返回图书列表</a>
+    </div>
+    <script>
+        function loadRecords() {
+            fetch('/api/borrow_records/')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code === 200) {
+                        renderTable(data.data);
+                    } else {
+                        document.getElementById('recordsTable').innerHTML = '<p>加载失败</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('加载记录失败:', error);
+                    document.getElementById('recordsTable').innerHTML = '<p>加载出错</p>';
+                });
+        }
+
+        function renderTable(records) {
+            let html = '<table><tr><th>借阅人</th><th>书名</th><th>借阅日期</th><th>应还日期</th><th>操作</th></tr>';
+            if (records.length === 0) {
+                html += '<tr><td colspan="5">暂无未归还记录</td></tr>';
+            } else {
+                for (let r of records) {
+                    html += `<tr>
+                        <td>${r.user_name}</td>
+                        <td>${r.book_name}</td>
+                        <td>${r.borrow_date}</td>
+                        <td>${r.due_date}</td>
+                        <td><button class="return-btn" onclick="returnBook(${r.id})">还书</button></td>
+                    </tr>`;
+                }
+            }
+            html += '</table>';
+            document.getElementById('recordsTable').innerHTML = html;
+        }
+
+        function returnBook(recordId) {
+            if (confirm('确认还书吗？')) {
+                fetch('/return/' + recordId + '/', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.code === 200) {
+                            alert('还书成功！');
+                            loadRecords();  // 重新加载记录，无需刷新页面
+                        } else {
+                            alert(data.msg);
+                        }
+                    })
+                    .catch(error => console.error('还书出错:', error));
+            }
+        }
+
+        // 页面加载时获取记录
+        loadRecords();
+    </script>
+</body>
+</html>
